@@ -1,4 +1,5 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
+using Skillton.Test.Abstract.Constants;
 using Skillton.Test.Console_Net48.Presenters;
 using System;
 
@@ -15,11 +16,11 @@ namespace Skillton.Test.Console_Net48.Controllers
         public EmployeeInputController(IValidationService validationController, IEmployeeRepository dataController) 
         {
             _validationService = validationController
-                ?? throw new ArgumentNullException(Constants.NULLABLE_ARGUMENT_NOT_ALLOWED, 
+                ?? throw new ArgumentNullException(General.NULLABLE_ARGUMENT_NOT_ALLOWED, 
                     nameof(validationController));
 
             _repository = dataController
-                ?? throw new ArgumentNullException(Constants.NULLABLE_ARGUMENT_NOT_ALLOWED,
+                ?? throw new ArgumentNullException(General.NULLABLE_ARGUMENT_NOT_ALLOWED,
                     nameof(dataController));
         }
 
@@ -43,7 +44,7 @@ namespace Skillton.Test.Console_Net48.Controllers
             Console.WriteLine("\t8. Сохранить изменения и выйти в главное меню");
             Console.WriteLine("\t9. Отменить изменения и выйти в главное меню");
             Console.WriteLine();
-            Console.Write("Введите команду: ");
+            Console.Write(General.MAKE_YOUR_CHOISE);
 
             string choice = Console.ReadLine();
 
@@ -73,7 +74,7 @@ namespace Skillton.Test.Console_Net48.Controllers
                 case "9":
                     return false;
                 default:
-                    Console.WriteLine("Неверный выбор. Нажмите любую клавишу и попробуйте снова.");
+                    Console.WriteLine(General.WRONG_INPUT);
                     Console.ReadKey();
                     return true;
             }

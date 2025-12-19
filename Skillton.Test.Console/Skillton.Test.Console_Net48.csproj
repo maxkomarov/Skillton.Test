@@ -38,6 +38,9 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.10.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Data.SqlServerCe, Version=4.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -51,58 +54,50 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Abstract\Constants.cs" />
-    <Compile Include="Abstract\IConfig.cs" />
-    <Compile Include="Abstract\IConfigService.cs" />
-    <Compile Include="Abstract\IConfigParams.cs" />
-    <Compile Include="Abstract\IDatabaseConfigParams.cs" />
-    <Compile Include="Abstract\IDataBaseService.cs" />
-    <Compile Include="Abstract\IEmployeeRepository.cs" />
-    <Compile Include="Abstract\IEmployee.cs" />
-    <Compile Include="Abstract\IInputController.cs" />
-    <Compile Include="Abstract\ILogConfigParams.cs" />
-    <Compile Include="Abstract\ILogger.cs" />
-    <Compile Include="Abstract\ILogSettings.cs" />
-    <Compile Include="Abstract\IValidationService.cs" />
-    <Compile Include="Abstract\IEmployeeValidationParams.cs" />
-    <Compile Include="Abstract\QueryConstants.cs" />
     <Compile Include="Presenters\EmployeePresenter.cs" />
     <Compile Include="Presenters\RootPresenter.cs" />
-    <Compile Include="Services\ConfigService.cs" />
-    <Compile Include="Abstract\ServiceBase.cs" />
     <Compile Include="Helpers\EmployeeFormatter.cs" />
-    <Compile Include="Services\SqlCEDatabaseService.cs" />
     <Compile Include="Repositories\EmployeeRepository.cs" />
     <Compile Include="Controllers\RootInputController.cs" />
     <Compile Include="Controllers\EmployeeInputController.cs" />
-    <Compile Include="Services\LogService.cs" />
     <Compile Include="Services\ValidationService.cs" />
-    <Compile Include="Helpers\Cryptex.cs" />
-    <Compile Include="Models\Config.cs" />
-    <Compile Include="Models\DatabaseConfigParams.cs" />
-    <Compile Include="Models\Employee.cs" />
-    <Compile Include="Models\EmployeeValidationParams.cs" />
-    <Compile Include="Models\FileLogConfigParams.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
     <None Include="Default.config" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup>
+    <None Include="packages.config" />
     <None Include="SQL CE\SSCERuntime_x64-RUS.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Skillton.Test.Abstract\Skillton.Test.Abstract.csproj">
+      <Project>{b4534d22-1f51-4565-ba52-9cdb93e656b6}</Project>
+      <Name>Skillton.Test.Abstract</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Skillton.Test.DataAccess\Skillton.Test.DataAccess.csproj">
+      <Project>{7c299ec6-ec2a-4902-974c-eecea6f31363}</Project>
+      <Name>Skillton.Test.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Skillton.Test.Logging\Skillton.Test.Logging.csproj">
+      <Project>{a51f8409-dd9e-4be0-aa4c-485c8e5804db}</Project>
+      <Name>Skillton.Test.Logging</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Skillton.Test.Models\Skillton.Test.Models.csproj">
+      <Project>{0030d6e7-7251-4e4f-ac24-7d3fe9a629ea}</Project>
+      <Name>Skillton.Test.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Skillton.Test.Settings\Skillton.Test.Settings.csproj">
+      <Project>{A4BEBE16-E984-4C83-9A5F-0CA1AA978D74}</Project>
+      <Name>Skillton.Test.Settings</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,4 +1,5 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
+using Skillton.Test.Abstract.Constants;
 using System;
 
 namespace Skillton.Test.Console_Net48.Presenters
@@ -14,12 +15,12 @@ namespace Skillton.Test.Console_Net48.Presenters
         {
             if (validationService == null)
                 throw new ArgumentNullException(
-                    Constants.NULLABLE_ARGUMENT_NOT_ALLOWED,
+                    General.NULLABLE_ARGUMENT_NOT_ALLOWED,
                     nameof(validationService));
 
             if (employee == null)
                 throw new ArgumentNullException(
-                    Constants.NULLABLE_ARGUMENT_NOT_ALLOWED,
+                    General.NULLABLE_ARGUMENT_NOT_ALLOWED,
                     nameof(employee));
 
             _validationService = validationService;

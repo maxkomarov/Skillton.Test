@@ -1,4 +1,4 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
 using System;
 using System.Text.RegularExpressions;
 

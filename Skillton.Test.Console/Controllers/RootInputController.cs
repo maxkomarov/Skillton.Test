@@ -1,4 +1,5 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
+using Skillton.Test.Abstract.Constants;
 using Skillton.Test.Console_Net48.Presenters;
 using System;
 
@@ -16,10 +17,10 @@ namespace Skillton.Test.Console_Net48
             Action<string> writeLogAction) 
         {
             _validationService = validationService
-                ?? throw new ArgumentNullException(Constants.NULLABLE_ARGUMENT_NOT_ALLOWED, nameof(_validationService));
+                ?? throw new ArgumentNullException(General.NULLABLE_ARGUMENT_NOT_ALLOWED, nameof(_validationService));
 
             _repository = dataController
-                ?? throw new ArgumentNullException(Constants.NULLABLE_ARGUMENT_NOT_ALLOWED, nameof(dataController));
+                ?? throw new ArgumentNullException(General.NULLABLE_ARGUMENT_NOT_ALLOWED, nameof(dataController));
 
             WriteLogAction = writeLogAction;
 

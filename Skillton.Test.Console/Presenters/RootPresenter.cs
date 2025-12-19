@@ -1,7 +1,8 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
+using Skillton.Test.Abstract.Constants;
 using Skillton.Test.Console_Net48.Controllers;
 using Skillton.Test.Console_Net48.Helpers;
-using Skillton.Test.Console_Net48.Models;
+using Skillton.Test.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,12 +20,12 @@ namespace Skillton.Test.Console_Net48.Presenters
         {
             if (validationService == null)
                 throw new ArgumentNullException(
-                    Constants.NULLABLE_ARGUMENT_NOT_ALLOWED,
+                    General.NULLABLE_ARGUMENT_NOT_ALLOWED,
                     nameof(validationService));
 
             if (repository == null)
                 throw new ArgumentNullException(
-                    Constants.NULLABLE_ARGUMENT_NOT_ALLOWED,
+                    General.NULLABLE_ARGUMENT_NOT_ALLOWED,
                     nameof(repository));
 
             _validationService = validationService;

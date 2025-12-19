@@ -1,5 +1,6 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
-using Skillton.Test.Console_Net48.Models;
+﻿using Skillton.Test.Abstract;
+using Skillton.Test.Abstract.Constants;
+using Skillton.Test.Models;
 using Skillton.Test.Console_Net48.Services;
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ namespace Skillton.Test.Console_Net48.Repositories
             Action<string> writeLogAction) 
         {
             _dataBaseController = dataBaseController
-                ?? throw new ArgumentNullException(Constants.NULLABLE_ARGUMENT_NOT_ALLOWED, nameof(dataBaseController));
+                ?? throw new ArgumentNullException(General.NULLABLE_ARGUMENT_NOT_ALLOWED, nameof(dataBaseController));
 
             WriteLogAction = writeLogAction;
         }

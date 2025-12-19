@@ -1,8 +1,11 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
+using Skillton.Test.Abstract.Constants;
+using Skillton.Test.Logging;
 using Skillton.Test.Console_Net48.Repositories;
 using Skillton.Test.Console_Net48.Services;
 using System;
 using System.Text;
+using Skillton.Test.Settings;
 
 namespace Skillton.Test.Console_Net48
 {
@@ -19,9 +22,9 @@ namespace Skillton.Test.Console_Net48
             currentDomain.UnhandledException += (o,e) =>
             {
                 _logger?.Write(e.ToString());
-                WriteMessage(_logger, "\r\nОШИБКА!!! Возникло необработанное исключение!");
+                WriteMessage(_logger, $"\r\n{General.UNHALTED_EXCEPTION}");
                 if (e.IsTerminating)
-                    WriteMessage(_logger, "Выполняется аварийная остановка приложения.\r\n");
+                    WriteMessage(_logger, $"{General.APPLICATION_TERMINATING}\r\n");
                 WriteMessage(_logger, e.ExceptionObject?.ToString());
             };
 
@@ -30,23 +33,21 @@ namespace Skillton.Test.Console_Net48
                 //Инициализация контроллера конфигурации
                 ConfigService configController = new ConfigService();
                 if (configController.Config == null)
-                    throw new Exception("Конфигурация приложения не инициализирована: " +
-                        "продолжение невозможно, приложение остановлено!");
+                    throw new Exception(General.APP_NOT_CONFIGURED_PROPERLY);
 
                 //Проверяем наличие SQL CE
                 Tuple<bool, string> res = configController.IsSqlCeInstalled();
                 if (res.Item1)
-                    WriteMessage(_logger, $"\r\nMS SQL Compact Edition установлена, версия: [{res.Item2}]");
+                    WriteMessage(_logger, $"\r\n{General.MS_SQL_CE_INTALLED} [{res.Item2}]");
                 else
-                    throw new PlatformNotSupportedException(
-                        "MS SQL Compact Edition не установлена, продолжение невозможно");
+                    throw new PlatformNotSupportedException(General.MS_SQL_CE_NOT_INSTALLED);
 
                 //Инициализация логгера
                 _logger = new LogService(configController.Config.LogConfigParams);
-                _logger.Write("Приложение запущено...");
+                _logger.Write(General.APP_RUNNING);
 
                 //Инициализация валидатора сущности
-                ValidationService validationController
+                ValidationService validationService
                     = new ValidationService(configController.Config.EmployeeValidationParams);
 
                 //Инициализация контроллера БД
@@ -59,7 +60,7 @@ namespace Skillton.Test.Console_Net48
                 databaseController.EnsureCreated();
 
                 //Инициализация моста к контроллеру БД
-                EmployeeRepository dataController
+                EmployeeRepository repository
                     = new EmployeeRepository(
                         databaseController,
                         _logger.Write);
@@ -67,24 +68,29 @@ namespace Skillton.Test.Console_Net48
                 //Инициализация контроллера ввода
                 RootInputController inputController
                     = new RootInputController(
-                        validationController,
-                        dataController,
+                        validationService,
+                        repository,
                         _logger.Write);
 
                 //Запуск главного процесса
-                inputController.Run();
+                //inputController.Run();
+
+                //Запуск главного процесса через навигатор в контроллере
+                //RootPresenter rootPresenter = new RootPresenter(validationService, repository);
+                //NavigationController navigationController = new NavigationController(rootPresenter);
+                //navigationController.Run();
 
                 //Закочили по команде, выходим...
-                _logger.Write("Работа приложения завершена. Выход...");
+                _logger.Write(General.APP_CLOSING);
             }
             catch (PlatformNotSupportedException pnse)
             {
-                WriteMessage(_logger, "Конфигурация системы не соответствует требованиям приложения:");
+                WriteMessage(_logger, General.APP_CONFIG_MISMATCH);
                 WriteMessage(_logger, pnse.Message);
             }
             catch (Exception ex)
             {
-                WriteMessage(_logger, "В процессе работы приложения возникло исключение:");
+                WriteMessage(_logger, General.APP_EXCEPTION);
                 WriteMessage(_logger, ex.ToString());
                 WriteMessage(_logger, ex.Source.ToString());
                 WriteMessage(_logger, ex.StackTrace.ToString());

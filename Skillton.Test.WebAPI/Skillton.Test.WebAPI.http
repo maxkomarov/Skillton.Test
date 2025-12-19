@@ -1,0 +1,6 @@
+@Skillton.Test.WebAPI_HostAddress = http://localhost:5241
+
+GET {{Skillton.Test.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

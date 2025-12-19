@@ -1,4 +1,4 @@
-﻿using Skillton.Test.Console_Net48.Abstract;
+﻿using Skillton.Test.Abstract;
 
 namespace Skillton.Test.Console_Net48.Helpers
 {
